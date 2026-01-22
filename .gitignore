@@ -1,0 +1,48 @@
+# Compiled binaries
+*.o
+*.out
+*.exe
+
+# Lesson binaries (built by make)
+lessons/*/00-*
+lessons/*/01-*
+lessons/*/02-*
+lessons/*/03-*
+lessons/*/04-*
+lessons/*/05-*
+lessons/*/06-*
+lessons/*/07-*
+lessons/*/test_*
+
+# Example binaries
+lessons/*/examples/rounding_surprise
+lessons/*/examples/accumulation_drift
+lessons/*/examples/q16_16_basics
+lessons/*/examples/q8_24_basics
+lessons/*/examples/fixed_add
+lessons/*/examples/fixed_mul
+lessons/*/examples/fixed_div
+lessons/*/examples/saturating_ops
+lessons/*/examples/fault_flags
+lessons/*/examples/rounding
+lessons/*/examples/rounding_bias
+lessons/*/examples/conversion
+lessons/*/examples/precision_loss
+lessons/*/examples/pid_controller
+lessons/*/examples/moving_average
+lessons/*/examples/dot_product
+lessons/*/examples/lerp
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Build artifacts
+build/
+*.dSYM/

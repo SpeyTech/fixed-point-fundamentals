@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280">
+  <style>
+    .title { font: bold 18px monospace; fill: #333; }
+    .subtitle { font: 14px monospace; fill: #666; }
+    .label { font: 12px monospace; fill: #333; }
+    .label-light { font: 11px monospace; fill: #666; }
+    .bit-label { font: 10px monospace; fill: #fff; }
+    .bit-num { font: 9px monospace; fill: #999; }
+    .annotation { font: 11px monospace; fill: #555; }
+    @media (prefers-color-scheme: dark) {
+      .title { fill: #eee; }
+      .subtitle { fill: #aaa; }
+      .label { fill: #ddd; }
+      .label-light { fill: #999; }
+      .bit-num { fill: #777; }
+      .annotation { fill: #aaa; }
+    }
+  </style>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">D1: Q16.16 Bit Layout (32-bit Signed Fixed-Point)</text>
+  <text x="400" y="50" text-anchor="middle" class="subtitle">value(r) = r · 2⁻¹⁶</text>
+  
+  <!-- Main bit field diagram -->
+  <!-- Sign bit (bit 31) -->
+  <rect x="50" y="80" width="40" height="50" fill="#e74c3c" stroke="#c0392b" stroke-width="2" rx="3"/>
+  <text x="70" y="110" text-anchor="middle" class="bit-label">S</text>
+  
+  <!-- Integer bits (bits 30-16) -->
+  <rect x="90" y="80" width="300" height="50" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+  <text x="240" y="110" text-anchor="middle" class="bit-label">Integer Part (15 bits)</text>
+  
+  <!-- Fractional bits (bits 15-0) -->
+  <rect x="390" y="80" width="320" height="50" fill="#27ae60" stroke="#1e8449" stroke-width="2" rx="3"/>
+  <text x="550" y="110" text-anchor="middle" class="bit-label">Fractional Part (16 bits)</text>
+  
+  <!-- Bit position labels -->
+  <text x="70" y="145" text-anchor="middle" class="bit-num">31</text>
+  <text x="95" y="145" text-anchor="start" class="bit-num">30</text>
+  <text x="385" y="145" text-anchor="end" class="bit-num">16</text>
+  <text x="395" y="145" text-anchor="start" class="bit-num">15</text>
+  <text x="705" y="145" text-anchor="end" class="bit-num">0</text>
+  
+  <!-- Implicit binary point -->
+  <line x1="390" y1="70" x2="390" y2="140" stroke="#e67e22" stroke-width="3" stroke-dasharray="5,3"/>
+  <text x="390" y="62" text-anchor="middle" class="label" fill="#e67e22">Binary Point</text>
+  
+  <!-- Annotations below -->
+  <text x="70" y="175" text-anchor="middle" class="annotation">1 bit</text>
+  <text x="240" y="175" text-anchor="middle" class="annotation">m = 15 bits</text>
+  <text x="550" y="175" text-anchor="middle" class="annotation">F = 16 bits</text>
+  
+  <!-- Formula box -->
+  <rect x="50" y="195" width="700" height="70" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,2" rx="5"/>
+  
+  <text x="70" y="220" class="label">Format:</text>
+  <text x="150" y="220" class="label-light">Q16.16 → W=32, m=15 (integer), F=16 (fractional)</text>
+  
+  <text x="70" y="240" class="label">Range:</text>
+  <text x="150" y="240" class="label-light">-32768.0 to +32767.99998... (±2¹⁵)</text>
+  
+  <text x="70" y="260" class="label">Precision:</text>
+  <text x="150" y="260" class="label-light">2⁻¹⁶ = 1/65536 ≈ 0.0000153</text>
+</svg>

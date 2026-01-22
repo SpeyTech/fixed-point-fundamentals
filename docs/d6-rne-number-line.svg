@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320">
+  <style>
+    .title { font: bold 18px monospace; fill: #333; }
+    .subtitle { font: 14px monospace; fill: #666; }
+    .label { font: 12px monospace; fill: #333; }
+    .value { font: bold 11px monospace; fill: #333; }
+    .result { font: bold 12px monospace; }
+    .annotation { font: 10px monospace; fill: #666; }
+    .even { fill: #27ae60; }
+    .odd { fill: #e74c3c; }
+    @media (prefers-color-scheme: dark) {
+      .title { fill: #eee; }
+      .subtitle { fill: #aaa; }
+      .label { fill: #ddd; }
+      .value { fill: #ddd; }
+      .annotation { fill: #999; }
+    }
+  </style>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">D6: Round-to-Nearest-Even (RNE) Behaviour</text>
+  <text x="400" y="50" text-anchor="middle" class="subtitle">Tie-breaking rule: when exactly halfway, round to even result</text>
+  
+  <!-- Number line -->
+  <line x1="50" y1="120" x2="750" y2="120" stroke="#666" stroke-width="2"/>
+  
+  <!-- Integer tick marks and labels -->
+  <g>
+    <!-- 0 -->
+    <line x1="100" y1="110" x2="100" y2="130" stroke="#333" stroke-width="2"/>
+    <text x="100" y="150" text-anchor="middle" class="value">0</text>
+    <circle cx="100" cy="120" r="8" class="even"/>
+    
+    <!-- 1 -->
+    <line x1="240" y1="110" x2="240" y2="130" stroke="#333" stroke-width="2"/>
+    <text x="240" y="150" text-anchor="middle" class="value">1</text>
+    <circle cx="240" cy="120" r="8" class="odd"/>
+    
+    <!-- 2 -->
+    <line x1="380" y1="110" x2="380" y2="130" stroke="#333" stroke-width="2"/>
+    <text x="380" y="150" text-anchor="middle" class="value">2</text>
+    <circle cx="380" cy="120" r="8" class="even"/>
+    
+    <!-- 3 -->
+    <line x1="520" y1="110" x2="520" y2="130" stroke="#333" stroke-width="2"/>
+    <text x="520" y="150" text-anchor="middle" class="value">3</text>
+    <circle cx="520" cy="120" r="8" class="odd"/>
+    
+    <!-- 4 -->
+    <line x1="660" y1="110" x2="660" y2="130" stroke="#333" stroke-width="2"/>
+    <text x="660" y="150" text-anchor="middle" class="value">4</text>
+    <circle cx="660" cy="120" r="8" class="even"/>
+  </g>
+  
+  <!-- Half-point markers and arrows -->
+  <g>
+    <!-- 0.5 → 0 (even) -->
+    <line x1="170" y1="115" x2="170" y2="125" stroke="#e67e22" stroke-width="2"/>
+    <text x="170" y="105" text-anchor="middle" class="annotation">0.5</text>
+    <path d="M170,85 Q170,75 100,75" fill="none" stroke="#27ae60" stroke-width="2" marker-end="url(#arrow-even)"/>
+    <text x="135" y="70" text-anchor="middle" class="result even">→ 0</text>
+    
+    <!-- 1.5 → 2 (even) -->
+    <line x1="310" y1="115" x2="310" y2="125" stroke="#e67e22" stroke-width="2"/>
+    <text x="310" y="105" text-anchor="middle" class="annotation">1.5</text>
+    <path d="M310,85 Q310,75 380,75" fill="none" stroke="#27ae60" stroke-width="2"/>
+    <text x="345" y="70" text-anchor="middle" class="result even">→ 2</text>
+    
+    <!-- 2.5 → 2 (even) -->
+    <line x1="450" y1="115" x2="450" y2="125" stroke="#e67e22" stroke-width="2"/>
+    <text x="450" y="105" text-anchor="middle" class="annotation">2.5</text>
+    <path d="M450,85 Q450,75 380,75" fill="none" stroke="#27ae60" stroke-width="2"/>
+    <text x="415" y="70" text-anchor="middle" class="result even">→ 2</text>
+    
+    <!-- 3.5 → 4 (even) -->
+    <line x1="590" y1="115" x2="590" y2="125" stroke="#e67e22" stroke-width="2"/>
+    <text x="590" y="105" text-anchor="middle" class="annotation">3.5</text>
+    <path d="M590,85 Q590,75 660,75" fill="none" stroke="#27ae60" stroke-width="2"/>
+    <text x="625" y="70" text-anchor="middle" class="result even">→ 4</text>
+  </g>
+  
+  <!-- Legend -->
+  <rect x="50" y="180" width="700" height="130" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,2" rx="5"/>
+  
+  <circle cx="80" cy="205" r="8" class="even"/>
+  <text x="95" y="210" class="label">Even integer (tie target)</text>
+  
+  <circle cx="80" cy="235" r="8" class="odd"/>
+  <text x="95" y="240" class="label">Odd integer</text>
+  
+  <line x1="300" y1="200" x2="320" y2="200" stroke="#e67e22" stroke-width="2"/>
+  <text x="330" y="205" class="label">Exact halfway point</text>
+  
+  <!-- Rule summary -->
+  <text x="70" y="270" class="label">RNE Rule:</text>
+  <text x="70" y="290" class="annotation">• If fraction &lt; 0.5: round down</text>
+  <text x="70" y="305" class="annotation">• If fraction &gt; 0.5: round up</text>
+  <text x="350" y="290" class="annotation">• If fraction = 0.5: round to nearest EVEN</text>
+  <text x="350" y="305" class="annotation">• Eliminates systematic bias in statistics</text>
+</svg>

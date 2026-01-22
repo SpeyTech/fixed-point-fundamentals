@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 140">
+  <defs>
+    <linearGradient id="eduGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#059669"/>
+      <stop offset="100%" style="stop-color:#047857"/>
+    </linearGradient>
+    <linearGradient id="bridgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#059669"/>
+    </linearGradient>
+    <filter id="shadow2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="140" fill="#f8fafc" rx="8"/>
+  
+  <!-- Educational Side -->
+  <g transform="translate(30, 20)" filter="url(#shadow2)">
+    <rect width="180" height="100" fill="url(#eduGrad)" rx="10"/>
+    <text x="90" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">EDUCATIONAL</text>
+    <text x="90" y="48" font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(255,255,255,0.9)" text-anchor="middle">fixed-point-fundamentals</text>
+    <line x1="20" y1="58" x2="160" y2="58" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="90" y="74" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">• MIT License</text>
+    <text x="90" y="86" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">• Copy-paste friendly</text>
+    <text x="90" y="98" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">• Learn the concepts</text>
+  </g>
+  
+  <!-- Bridge -->
+  <g transform="translate(230, 55)">
+    <rect x="0" y="0" width="140" height="30" fill="url(#bridgeGrad)" rx="15" opacity="0.2"/>
+    <line x1="10" y1="15" x2="130" y2="15" stroke="url(#bridgeGrad)" stroke-width="3" stroke-dasharray="8,4"/>
+    <polygon points="130,15 120,10 120,20" fill="#059669"/>
+    <text x="70" y="50" font-family="system-ui, sans-serif" font-size="9" fill="#64748b" text-anchor="middle" font-weight="500">LEARN HERE → BUILD THERE</text>
+  </g>
+  
+  <!-- Production Side -->
+  <g transform="translate(390, 20)" filter="url(#shadow2)">
+    <rect width="180" height="100" fill="url(#prodGrad)" rx="10"/>
+    <text x="90" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle">PRODUCTION</text>
+    <text x="90" y="48" font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(255,255,255,0.9)" text-anchor="middle">certifiable-inference</text>
+    <line x1="20" y1="58" x2="160" y2="58" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+    <text x="90" y="74" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">• DO-178C / ISO 26262</text>
+    <text x="90" y="86" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">• Formally verified</text>
+    <text x="90" y="98" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">• Bit-exact determinism</text>
+  </g>
+</svg>

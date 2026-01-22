@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+  <style>
+    .title { font: bold 18px monospace; fill: #333; }
+    .subtitle { font: 14px monospace; fill: #666; }
+    .label { font: 12px monospace; fill: #333; }
+    .axis-label { font: 11px monospace; fill: #666; }
+    .value { font: 10px monospace; fill: #555; }
+    .annotation { font: 11px monospace; fill: #666; }
+    @media (prefers-color-scheme: dark) {
+      .title { fill: #eee; }
+      .subtitle { fill: #aaa; }
+      .label { fill: #ddd; }
+      .axis-label { fill: #999; }
+      .value { fill: #aaa; }
+      .annotation { fill: #999; }
+    }
+  </style>
+  
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" class="title">D7: Saturation Curve (Closure Contract)</text>
+  <text x="400" y="50" text-anchor="middle" class="subtitle">Result clamped to representable range; fault flag raised on saturation</text>
+  
+  <!-- Axes -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- X axis -->
+  <line x1="100" y1="280" x2="700" y2="280" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="720" y="285" class="axis-label">Computed Value</text>
+  
+  <!-- Y axis -->
+  <line x1="100" y1="330" x2="100" y2="80" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="95" y="65" text-anchor="end" class="axis-label">Output</text>
+  
+  <!-- Grid lines (light) -->
+  <line x1="100" y1="180" x2="700" y2="180" stroke="#ddd" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="400" y1="80" x2="400" y2="330" stroke="#ddd" stroke-width="1" stroke-dasharray="4,4"/>
+  
+  <!-- Saturation regions (shaded) -->
+  <!-- Lower saturation region -->
+  <rect x="100" y="230" width="150" height="50" fill="#e74c3c" fill-opacity="0.15"/>
+  <!-- Upper saturation region -->
+  <rect x="550" y="80" width="150" height="50" fill="#e74c3c" fill-opacity="0.15"/>
+  
+  <!-- The transfer function -->
+  <!-- Lower saturation (flat) -->
+  <line x1="100" y1="230" x2="250" y2="230" stroke="#e74c3c" stroke-width="3"/>
+  
+  <!-- Linear region (y = x) -->
+  <line x1="250" y1="230" x2="550" y2="130" stroke="#27ae60" stroke-width="3"/>
+  
+  <!-- Upper saturation (flat) -->
+  <line x1="550" y1="130" x2="700" y2="130" stroke="#e74c3c" stroke-width="3"/>
+  
+  <!-- Breakpoints -->
+  <circle cx="250" cy="230" r="6" fill="#e67e22" stroke="#fff" stroke-width="2"/>
+  <circle cx="550" cy="130" r="6" fill="#e67e22" stroke="#fff" stroke-width="2"/>
+  
+  <!-- Labels on curve -->
+  <text x="175" y="220" text-anchor="middle" class="value">MIN (saturated)</text>
+  <text x="400" y="165" text-anchor="middle" class="value">Linear (y = x)</text>
+  <text x="625" y="120" text-anchor="middle" class="value">MAX (saturated)</text>
+  
+  <!-- Axis value labels -->
+  <text x="250" y="300" text-anchor="middle" class="value">MIN</text>
+  <text x="550" y="300" text-anchor="middle" class="value">MAX</text>
+  <text x="400" y="300" text-anchor="middle" class="value">0</text>
+  
+  <text x="85" y="235" text-anchor="end" class="value">MIN</text>
+  <text x="85" y="135" text-anchor="end" class="value">MAX</text>
+  <text x="85" y="185" text-anchor="end" class="value">0</text>
+  
+  <!-- Legend box -->
+  <rect x="100" y="340" width="600" height="55" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4,2" rx="5"/>
+  
+  <line x1="120" y1="358" x2="160" y2="358" stroke="#27ae60" stroke-width="3"/>
+  <text x="170" y="363" class="annotation">Linear region: result = computed value (no fault)</text>
+  
+  <line x1="120" y1="380" x2="160" y2="380" stroke="#e74c3c" stroke-width="3"/>
+  <text x="170" y="385" class="annotation">Saturation: result clamped, overflow flag SET</text>
+  
+  <!-- Q16.16 specific values annotation -->
+  <text x="250" y="320" text-anchor="middle" class="annotation">-2,147,483,648</text>
+  <text x="250" y="332" text-anchor="middle" class="annotation">(INT32_MIN)</text>
+  <text x="550" y="320" text-anchor="middle" class="annotation">+2,147,483,647</text>
+  <text x="550" y="332" text-anchor="middle" class="annotation">(INT32_MAX)</text>
+</svg>
